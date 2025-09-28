@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Páginas para tus compras - Tiendas Online Populares</title>
+  <meta name="description" content="Enlaces directos a tiendas online populares en Argentina como Shein, Temu, Mercado Libre, Amazon y más. Explora productos de moda, tecnología y hogar desde un solo lugar." />
+  <link rel="icon" href="https://favicon.clearbit.com/shein.com" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛒</text></svg>">
+  <style>
+    /* RESET Y ESTILOS BASE */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5 url("https://www.transparenttextures.com/patterns/asfalt-dark.png") repeat;
+      color: #333;
+      line-height: 1.5;
+      padding-top: 5.5rem; /* espacio para header sticky */
+      text-align: center;
+    }
+    a {
+      color: #2a662a;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s ease, transform 0.3s ease;
+      outline-offset: 3px;
+    }
+    a:hover,
+    a:focus {
+      color: #4caf50;
+      transform: scale(1.05);
+      outline: 2px solid #4caf50;
+    }
+    /* FOCUS VISIBLE para accesibilidad */
+    :focus-visible {
+      outline: 2px solid #4caf50;
+      outline-offset: 3px;
+    }
+
+    /* HEADER STICKY */
+    .header {
+      position: sticky;
+      top: 0;
+      background-color: #437a40;
+      background-image: url("https://www.transparenttextures.com/patterns/paper-3.png");
+      color: white;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+    .header__title {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .header__desc {
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* LINKS (BLOQUE) */
+    .links {
+      background-image: url("https://www.transparenttextures.com/patterns/paper-3.png");
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.5rem;
+    }
+    .links__item {
+      background: #ffffffcc;
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+    }
+    .links__item:hover,
+    .links__item:focus-within {
+      background-color: #e0ffe0;
+      box-shadow: 0 0 12px rgba(76,175,80,0.6);
+      transform: scale(1.03);
+      outline: none;
+    }
+    .links__logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center;
+      flex-shrink: 0;
+    }
+    .links__text {
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* Botón ver más para modal */
+    .links__button {
+      margin-left: auto;
+      background-color: #4caf50;
+      border: none;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .links__button:hover,
+    .links__button:focus {
+      background-color: #388e3c;
+      outline: none;
+    }
+
+    /* FORMULARIO */
+    .formulario {
+      background-color: #ffffffcc;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: 0 auto 3rem auto;
+      text-align: left;
+    }
+    .formulario__title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      color: #437a40;
+    }
+    .formulario__field {
+      margin-bottom: 1rem;
+    }
+    .formulario__label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .formulario__input,
+    .formulario__textarea {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      transition: border-color 0.3s ease;
+    }
+    .formulario__input:focus,
+    .formulario__textarea:focus {
+      border-color: #4caf50;
+      outline: none;
+      box-shadow: 0 0 4px #4caf50aa;
+    }
+    .formulario__textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .formulario__button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      font-weight: 700;
+    }
+    .formulario__button:hover,
+    .formulario__button:focus {
+      background-color: #388e3c;
+      outline: none;
+    }
+    /* Mensaje validación simple */
+    .formulario__input:required:invalid,
+    .formulario__textarea:required:invalid {
+      border-color: #e53935;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+    .modal--open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal__content {
+      background: white;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal__close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #777;
+      transition: color 0.3s ease;
+    }
+    .modal__close:hover,
+    .modal__close:focus {
+      color: #4caf50;
+      outline: none;
+    }
+
+    /* DETALLES */
+    details {
+      margin-top: 2rem;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      background-color: #4caf50;
+      color: white;
+      border-radius: 8px;
+      user-select: none;
+      outline-offset: 3px;
+    }
+    summary:hover,
+    summary:focus {
+      background-color: #388e3c;
+      outline: 2px solid #388e3c;
+    }
+    details[open] summary {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    details > p {
+      padding: 1rem 1.5rem;
+      margin: 0;
+      background: #e8f5e9;
+      border-radius: 0 0 8px 8px;
+      color: #2e7d32;
+      line-height: 1.4;
+      user-select: text;
+    }
+
+    /* TEXTO CLAMP */
+    .text--clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" role="banner">
+    <h1 class="header__title">Páginas para tus compras</h1>
+    <p class="header__desc">
+      Esta página reúne enlaces directos a algunas de las tiendas online más populares disponibles en Argentina, como Shein, Temu, Mercado Libre, Amazon y más. 
+      Es una forma simple y rápida de explorar productos de moda, tecnología, hogar y otros rubros desde un solo lugar.
+    </p>
+  </header>
+
+  <main>
+    <section class="links" aria-label="Enlaces a tiendas online populares">
+      <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/shein.com" alt="Logo de Shein" class="links__logo" />
+        <span class="links__text">Shein</span>
+        <button class="links__button" aria-haspopup="dialog" aria-controls="modal" aria-expanded="false" data-store="shein">Ver más</button>
+        <a href="https://www.shein.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Visitar Shein (se abre en una pestaña nueva)" hidden></a>
+        </article>
+        <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/temu.com" alt="Logo de Temu" class="links__logo" />
+        <span class="links__text">Temu</span>
+        <button class="links__button" aria-haspopup="dialog" aria-controls="modal" aria-expanded="false" data-store="temu">Ver más</button>
+        <a href="https://www.temu.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar Temu (se abre en una pestaña nueva)" hidden></a>
+        </article>
+        <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/mercadolibre.com" alt="Logo de Mercado Libre" class="links__logo" />
+        <span class="links__text">Mercado Libre</span>
+        <button class="links__button"
+        aria-haspopup="dialog"
+        aria-controls="modal"
+        aria-expanded="false"
+        data-store="mercadolibre">Ver más</button>
+        <a href="https://www.mercadolibre.com" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        aria-label="Visitar Mercado Libre (se abre en una pestaña nueva)" 
+        hidden></a>
+        </article>
+        <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/amazon.com" alt="Logo de Amazon" class="links__logo" />
+        <span class="links__text">Amazon</span>
+        <button class="links__button" aria-haspopup="dialog" aria-controls="modal" aria-expanded="false" data-store="amazon">Ver más</button>
+        <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar Amazon (se abre en una pestaña nueva)" hidden></a>
+        </article>
+        <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/ebay.com" alt="Logo de eBay" class="links__logo" />
+        <span class="links__text">eBay</span>
+        <button class="links__button" aria-haspopup="dialog" aria-controls="modal" aria-expanded="false" data-store="ebay">Ver más</button>
+        <a href="https://www.ebay.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar eBay (se abre en una pestaña nueva)" hidden></a>
+      </article>
+      <article class="links__item" tabindex="0">
+        <img src="https://logo.clearbit.com/aliexpress.com" alt="Logo de AliExpress" class="links__logo" />
+        <span class="links__text">AliExpress</span>
+        <button class="links__button" aria-haspopup="dialog" aria-controls="modal" aria-expanded="false" data-store="aliexpress">Ver más</button>
+        <a href="https://www.aliexpress.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar AliExpress (se abre en una pestaña nueva)" hidden></a>
+      </article>
+    </section>
+
+    <section class="formulario" aria-labelledby="form-title">
+      <h2 class="formulario__title" id="form-title">Deja tus comentarios</h2>
+      <form action="#" method="post" novalidate aria-describedby="form-desc">
+        <p id="form-desc" class="sr-only">Formulario para dejar nombre, correo y comentario.</p>
+
+        <div class="formulario__field">
+          <label class="formulario__label" for="nombre">Nombre completo <span aria-hidden="true" style="color:#e53935;">*</span></label>
+          <input class="formulario__input" type="text" id="nombre" name="nombre" placeholder="Leandro Colasso" required aria-required="true" />
+        </div>
+
+        <div class="formulario__field">
+          <label class="formulario__label" for="email">Correo electrónico <span aria-hidden="true" style="color:#e53935;">*</span></label>
+          <input class="formulario__input" type="email" id="email" name="email" placeholder="leandro@email.com" required aria-required="true" />
+        </div>
+
+        <div class="formulario__field">
+          <label class="formulario__label" for="comentario">Comentario <span aria-hidden="true" style="color:#e53935;">*</span></label>
+          <textarea class="formulario__textarea" id="comentario" name="comentario" placeholder="Deje su comentario aquí..." rows="4" required aria-required="true"></textarea>
+        </div>
+
+        <button class="formulario__button" type="submit">Enviar comentarios</button>
+      </form>
+    </section>
+
+    <details>
+      <summary>Preguntas frecuentes (FAQ)</summary>
+      <p>Esta página es un sitio informativo y no está afiliada oficialmente a ninguna marca mencionada.</p>
+      <p>Para contactar con soporte, puedes enviar un correo a <a href="mailto:soportelgc@ejemplo.com">soportelgc@ejemplo.com</a> o llamar al <a href="tel:3492604825">+3492604825</a>.</p>
+      <p>Para volver arriba, haz clic <a href="#top">aquí</a>.</p>
+    </details>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2025 - Sitio informativo sin afiliación oficial a las marcas mencionadas.</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" hidden>
+    <div class="modal__content">
+      <button class="modal__close" aria-label="Cerrar modal">&times;</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="text--clamp"></p>
+      <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="links__button" style="margin-top:1rem;">Ir a la tienda</a>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalLink = document.getElementById('modal-link');
+      const closeBtn = modal.querySelector('.modal__close');
+      let lastFocusedElem = null;
+
+      const storesInfo = {
+        shein: {
+          title: "Shein",
+          desc: "Shein es una tienda online de moda que ofrece una gran variedad de ropa, accesorios y calzado a precios accesibles. Es popular por sus tendencias actuales y precios competitivos.",
+          url: "https://www.shein.com.ar"
+        },
+        temu: {
+          title: "Temu",
+          desc: "Temu es una plataforma de comercio electrónico que conecta a compradores con vendedores de diversos productos, incluyendo tecnología, moda, hogar y más.",
+          url: "https://www.temu.com"
+        },
+        mercadolibre: {
+          title: "Mercado Libre",
+          desc: "Mercado Libre es el marketplace líder en América Latina donde puedes comprar y vender productos nuevos y usados en múltiples categorías.",
+          url: "https://www.mercadolibre.com.ar"
+        },
+        amazon: {
+          title: "Amazon",
+          desc: "Amazon es uno de los mayores minoristas online del mundo, ofreciendo millones de productos en categorías como electrónica, moda, hogar y más.",
+          url: "https://www.amazon.com"
+        },
+        ebay: {
+          title: "eBay",
+          desc: "eBay es una plataforma global de subastas y compras online donde puedes encontrar productos únicos, coleccionables y de todo tipo.",
+          url: "https://www.ebay.com"
+        },
+        aliexpress: {
+          title: "AliExpress",
+          desc: "AliExpress es un marketplace global con millones de productos a precios bajos, especialmente popular para comprar directamente de fabricantes en China.",
+          url: "https://www.aliexpress.com"
+        }
+      };
+
+      function openModal(storeKey, triggerButton) {
+        const info = storesInfo[storeKey];
+        if (!info) return;
+        modalTitle.textContent = info.title;
+        modalDesc.textContent = info.desc;
+        modalLink.href = info.url;
+
+        modal.hidden = false;
+        modal.classList.add('modal--open');
+        modal.setAttribute('aria-hidden', 'false');
+        triggerButton.setAttribute('aria-expanded', 'true');
+
+        lastFocusedElem = triggerButton;
+        modal.querySelector('.modal__close').focus();
+
+        trapFocus(modal);
+      }
+
+      function closeModal() {
+        modal.classList.remove('modal--open');
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+        document.querySelectorAll('.links__button').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+        if (lastFocusedElem) lastFocusedElem.focus();
+      }
+
+      function trapFocus(element) {
+        const focusableElements = element.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+        if (focusableElements.length === 0) return;
+
+        let firstEl = focusableElements[0];
+        let lastEl = focusableElements[focusableElements.length - 1];
+
+        function handleTab(e) {
+          if (e.key === 'Tab') {
+            if (e.shiftKey) { // shift + tab
+              if (document.activeElement === firstEl) {
+                e.preventDefault();
+                lastEl.focus();
+              }
+            } else { // tab
+              if (document.activeElement === lastEl) {
+                e.preventDefault();
+                firstEl.focus();
+              }
+            }
+          }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal();
+          }
+        }
+        element.addEventListener('keydown', handleTab);
+
+        const cleanup = () => {
+          element.removeEventListener('keydown', handleTab);
+          element.removeEventListener('close', cleanup);
+        };
+        element.addEventListener('close', cleanup);
+      }
+
+      document.querySelector('.links').addEventListener('click', e => {
+        if (e.target.classList.contains('links__button')) {
+          const store = e.target.dataset.store;
+          openModal(store, e.target);
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        closeModal();
+      });
+
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+      });
+
+      const form = document.querySelector('.formulario form');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        alert(`Gracias por tu comentario, ${form.nombre.value}!`);
+        form.reset();
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
+ 
